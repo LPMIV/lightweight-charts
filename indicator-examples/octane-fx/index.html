@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Octane FX</title>
+<style>
+:root { color-scheme: dark; font: 15px system-ui, sans-serif; background:#0d131c; color:#eaf0f5; }
+body { max-width: 1440px; margin:auto; padding:24px; }
+header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+h1 { font-size:23px; margin:0; }
+form { display:flex; flex-wrap:wrap; gap:12px; }
+label { display:grid; gap:5px; color:#b9c8d8; font-size:13px; }
+select, button { font:inherit; color:#edf4f8; background:#182431; border:1px solid #3f556c; border-radius:6px; padding:8px; }
+main { display:grid; grid-template-columns:minmax(0,1fr) 450px; gap:16px; }
+section { border:1px solid #304152; border-radius:10px; overflow:hidden; }
+#plot { height:650px; }
+#status { color:#b9c8d8; min-height:24px; }
+#ranks { overflow:auto; max-height:650px; }
+table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
+th, td { padding:8px; text-align:left; white-space:nowrap; border-bottom:1px solid #273646; }
+thead { position:sticky; top:0; background:#14202e; }
+[data-direction="1"] { color:#43f291; } [data-direction="-1"] { color:#ff9297; }
+nav { padding:10px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+#legend { color:#b9c8d8; padding:0 12px; }
+@media (max-width:1000px) { main { grid-template-columns:1fr; } #plot,.chart { height:530px; } }
+</style>
+</head>
+<body>
+<header>
+<h1>Octane FX</h1>
+<form id="controls">
+<label>Basket<select name="method">
+<option value="peer_neutral">Peer-neutral returns</option><option value="geometric">Geometric returns</option>
+<option value="legacy_cross">Legacy direct crosses</option><option value="legacy_usd">Legacy USD crosses</option>
+</select></label>
+<label>Bias<select name="rule">
+<option value="dominance">Dominance</option><option value="opposite_signs">Opposite signs</option>
+<option value="negative_pearson">Negative Pearson</option>
+</select></label>
+<label>Price chart<select name="timeframe"><option>H4</option><option>H1</option><option>M15</option><option>D</option></select></label>
+<label>Lines<select id="lines"><option value="pair">Selected pair</option><option value="all">All currencies</option></select></label>
+</form>
+</header>
+<p id="status" role="status"></p>
+<main>
+<section aria-label="Price, currency strength and correlation">
+<p id="legend"></p><div id="plot"></div>
+</section>
+<section id="ranks" aria-label="Pair ranks">
+<nav id="shortlist"></nav>
+<table><thead><tr><th>Pair</th><th>Gap (pp)</th><th>Pearson r</th><th>H4</th><th>H1</th><th>M15</th></tr></thead>
+<tbody id="rows"></tbody></table>
+</section>
+</main>
+<script type="module" src="./viewer.mjs"></script>
+</body></html>
